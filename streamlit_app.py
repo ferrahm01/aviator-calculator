@@ -5,6 +5,8 @@ st.title("Aviator Bet Predictor")
              
 client_seed = st.text_input(label = "Client Seed (Manual):", placeholder="Enter the client seed.", key="seed_input", type="password")
 
+clicked = 0
+
 def Analyse_Hash_Code(seed):
 
     odd1 = random.randint(4400,8300)/100
@@ -12,7 +14,7 @@ def Analyse_Hash_Code(seed):
     odd3 = random.randint (1750,4300)/100
     odd4 = random.randint(0,1200)/100
 
-    expt_val = ((odd1 * 1.1 + (1-odd1) * -1) + (odd2 * 1.5 + (1-odd2) * -1) +  (odd3 * 2 + (1-odd1) * -1) +  (odd4 * 5 + (1-odd4) * -1))/4
+    expt_val = ((odd1 * 1.1 + (1-odd1) * -1) + (odd2 * 1.5 + (1-odd2) * -1) +  (odd3 * 2 + (1-odd3) * -1) +  (odd4 * 5 + (1-odd4) * -1))/4
     return odd1, odd2, odd3, odd4, expt_val;
 
 
@@ -22,8 +24,8 @@ def Display_Results(odd1, odd2, odd3, odd4, expt_return):
     st.write(f"2.00x Chance: {odd3:.2f}%")
     st.write(f"5.00x Chance: {odd4:.2f}%")
     st.write(f"Expected return: {expt_return:.2f}%")
-    bet_amount = ((expt_return-100)/100) * (4*float(bet.strip("$"))) + float(bet.strip("$"))
-    limit = 1/(bet_amount) + random.randint(8,30)/10 
+    bet_amount = ((expt_return-90)/100) * (3*float(bet.strip("$"))) + float(bet.strip("$"))
+    limit = 1/(bet_amount) + (random.randint(9,14)/10)*bet_amount 
     if bet_amount < 0:
         bet_amount = 0
     
@@ -38,15 +40,38 @@ bet_levels = ["$0.40", "$0.50", "$0.60", "$0.70", "$0.80", "$0.90",  "$1.00", "$
 bet = st.selectbox("Select Base Bet Amount:", options=bet_levels)
 
 if st.button("Calculate Next Bet"):
-    if len(client_seed) > 10 or len(server_seed) > 10:
+    if len(client_seed) > 10 & clicked == 0:
         odd1, odd2, odd3, odd4, variance = Analyse_Hash_Code(client_seed)
         Display_Results(odd1, odd2, odd3, odd4, variance)
-    elif not server_seed or not client_seed:
+    elif not client_seed :
         st.error("Please enter a client/sever seed.")
     else:
         st.error("Please enter a valid client/server seed.")
 
+# At the end of your app, add the buttons
+cols = st.columns(2)
+win_clicked = cols[0].button("Win")
+loss_clicked = cols[1].button("Loss")
 
+# Add logic for button clicks if needed
+if win_clicked:
+    clicked = 1
+    if len(client_seed) > 10:
+        odd1, odd2, odd3, odd4, variance = Analyse_Hash_Code(client_seed)
+        Display_Results(odd1, odd2, odd3, odd4, variance)
+    elif  not client_seed:
+        st.error("Please enter a client/sever seed.")
+    else:
+        st.error("Please enter a valid client/server seed.")
+if loss_clicked:
+    clicked = 1
+    if len(client_seed) > 10:
+        odd1, odd2, odd3, odd4, variance = Analyse_Hash_Code(client_seed)
+        Display_Results(odd1, odd2, odd3, odd4, variance)
+    elif not client_seed:
+        st.error("Please enter a client/sever seed.")
+    else:
+        st.error("Please enter a valid client/server seed.")
 
 
 
