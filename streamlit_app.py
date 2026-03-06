@@ -25,7 +25,7 @@ def Display_Results(odd1, odd2, odd3, odd4, expt_return):
     st.write(f"5.00x Chance: {odd4:.2f}%")
     st.write(f"Expected return: {expt_return:.2f}%")
     bet_amount = ((expt_return-90)/100) * (6*float(bet.strip("$"))) + float(bet.strip("$"))
-    limit = (1/(bet_amount/float(bet.strip("$")))) + (random.randint(5,15)/10)*bet_amount 
+    limit = (1/(bet_amount/float(bet.strip("$")))) + (random.randint(10,15)/10 - 1)*bet_amount 
     if bet_amount < 0:
         bet_amount = 0
     
